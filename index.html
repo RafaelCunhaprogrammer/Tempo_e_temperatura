@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcador de hora e temperatura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 8px;
+            width: 250px;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima e Hora Local</title>
+    
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima e Hora Local</title>
+    
+    <style>
+        /* Estilos CSS para uma interface legal */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 50px;
+            
+            /* --- INSERÇÃO DA IMAGEM DE FUNDO --- */
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover; /* Garante que a imagem cubra toda a área */
+            background-position: center; /* Centraliza a imagem */
+            background-attachment: fixed; /* Opcional: faz o fundo permanecer fixo ao rolar */
+            background-color: #333; /* Cor de fallback caso a imagem não carregue */
+        }
+
+        .container {
+            /* Fundo semitransparente para legibilidade sobre a imagem */
+            background-color: rgba(255, 255, 255, 0.95); 
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra mais forte */
+            width: 90%;
+            max-width: 450px;
+            /* Efeito visual: Transparência leve */
+            backdrop-filter: blur(2px); 
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 10px;
+        }
+
+        /* Área de Input e Botão */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #city-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        #city-input:focus {
+            border-color: #4a90e2;
+            outline: none;
+        }
+
+        #search-button {
+            padding: 12px 20px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #search-button:hover {
+            background-color: #357bd8;
+        }
+
+        #search-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Área de Resultados */
+        .results-box {
+            background-color: #e9f0f7;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 5px solid #4a90e2;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #d0d7e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌎 Clima e Hora Local</h1>
+        
+        <div class="input-group">
+            <input type="text" id="city-input" placeholder="Digite a cidade ou país..." value="Belém">
+            <button id="search-button">Buscar</button>
+        </div>
+
+        <div class="results-box" id="results">
+            <div class="result-item">
+                <span class="label">Temperatura:</span>
+                <span class="value" id="temp-display">--</span>
+            </div>
+            <div class="result-item">
+                <span class="label">Hora Atual:</span>
+                <span class="value" id="time-display">--</span>
+            </div>
+        </div>
+
+        <p class="error-message" id="error-message"></p>
+    </div>
+
+    <script>
+        // Seu código JavaScript (inalterado, usando a chave OpenWeatherMap)
+        const API_KEY = "964207d8611e0103684bf490a698b752"; 
+        const WEATHER_API_URL = "https://api.openweathermap.org/data/2.5/weather";
+        
+        const INPUT_FIELD = document.getElementById('city-input');
+        const SEARCH_BUTTON = document.getElementById('search-button');
+        const TEMP_DISPLAY = document.getElementById('temp-display');
+        const TIME_DISPLAY = document.getElementById('time-display');
+        const ERROR_MESSAGE = document.getElementById('error-message');
+
+
+        // --- Funções de Feedback de Status ---
+
+        function displayStatus(message) {
+            TEMP_DISPLAY.textContent = '---';
+            TIME_DISPLAY.textContent = message;
+            ERROR_MESSAGE.textContent = ''; 
+        }
+
+        function displayError(message) {
+            TEMP_DISPLAY.textContent = '---';
+            TIME_DISPLAY.textContent = '---';
+            ERROR_MESSAGE.textContent = message;
+            console.error(`Erro: ${message}`);
+        }
+        
+        // --- Funções Principais ---
+
+        async function getWeatherDataByQuery(query) {
+            if (!query) {
+                displayError("Por favor, digite o nome de uma cidade ou país.");
+                return;
+            }
+
+            const url = `${WEATHER_API_URL}?q=${encodeURIComponent(query)}&appid=${API_KEY}&units=metric&lang=pt_br`;
+
+            try {
+                displayStatus('Buscando dados...');
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`Local "${query}" não encontrado.`);
+                }
+                
+                const data = await response.json();
+                
+                displayResults(data);
+
+            } catch (error) {
+                displayError(error.message);
+            }
+        }
+
+        function displayResults(data) {
+            ERROR_MESSAGE.textContent = ''; 
+            
+            // --- Processamento da Temperatura ---
+            const tempCelsius = data.main.temp;
+            TEMP_DISPLAY.textContent = `${tempCelsius.toFixed(1)} °C`;
+
+            // --- Processamento da Hora ---
+            const timezoneOffsetSeconds = data.timezone; 
+            
+            // Cálculo da hora local: UTC + Offset
+            const nowUTC = Date.now(); 
+            const localTimeMs = nowUTC + (timezoneOffsetSeconds * 1000); 
+
+            const localDate = new Date(localTimeMs);
+            
+            // Formata a hora, forçando o timezone 'UTC' para refletir corretamente o cálculo acima
+            const timeString = localDate.toLocaleTimeString('pt-BR', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                timeZone: 'UTC' 
+            });
+            
+            TIME_DISPLAY.textContent = timeString;
+        }
+
+        // --- Listeners de Evento ---
+
+        // 1. Listener para o botão de busca
+        SEARCH_BUTTON.addEventListener('click', () => {
+            const query = INPUT_FIELD.value.trim();
+            getWeatherDataByQuery(query);
+        });
+
+        // 2. Listener para a tecla Enter no campo de input
+        INPUT_FIELD.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                const query = INPUT_FIELD.value.trim();
+                getWeatherDataByQuery(query);
+            }
+        });
+        
+        // --- Inicialização ---
+        // Faz uma busca inicial ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            getWeatherDataByQuery(INPUT_FIELD.value.trim());
+        });
+
+    </script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>
